@@ -1,0 +1,9 @@
+# macOS & OS metadata
+.DS_Store
+
+# Raw source upload folders (optimized production copies live inside assets/)
+/cases/
+/el ketab/
+/new images/
+/*.jpg
+/*.png
