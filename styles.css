@@ -352,7 +352,7 @@ button {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
-@media (max-width: 1005px) {
+@media (max-width: 920px) {
   .site-nav {
     top: 0.75rem;
     width: min(92vw, 460px);
@@ -592,28 +592,21 @@ button {
   place-items: end center;
 }
 
-.hero-bg-photo {
+.hero-studio-backdrop {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  inset: 8% 8% 0;
   z-index: 1;
-  mask-image: radial-gradient(47% 46% at 50% 64%, #000 34%, transparent 94%);
-  -webkit-mask-image: radial-gradient(47% 46% at 50% 64%, #000 34%, transparent 94%);
-  opacity: 0.94;
-  transition: opacity 0.48s ease;
-}
-
-.hero-bg-burgundy {
-  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 32% at 50% 92%, rgba(0, 0, 0, 0.58) 0%, transparent 80%),
+    radial-gradient(46% 48% at 50% 56%, rgba(168, 180, 151, 0.12) 0%, transparent 74%);
 }
 
 .hero-giant-n-wrap {
   position: absolute;
   inset: 0;
   z-index: 2;
+  isolation: isolate;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -644,6 +637,22 @@ button {
   opacity: 0.45;
 }
 
+/* Unified Solid Foreground Subject Stage — ALWAYS strictly above "N" (z-index: 6 > 2) */
+.hero-cutout-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  isolation: isolate;
+  pointer-events: none;
+  filter: drop-shadow(0 20px 42px rgba(7, 10, 6, 0.54));
+  transform: translate3d(
+    calc(var(--mx, 0) * 11px),
+    calc(var(--my, 0) * 6px + var(--hero-scroll-fg, 0px)),
+    0
+  );
+  transition: transform 0.22s ease-out;
+}
+
 .hero-cutout-photo {
   position: absolute;
   inset: 0;
@@ -651,19 +660,19 @@ button {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  z-index: 3;
   pointer-events: none;
-  filter: drop-shadow(0 20px 42px rgba(7, 10, 6, 0.52));
-  transform: translate3d(
-    calc(var(--mx, 0) * 11px),
-    calc(var(--my, 0) * 6px + var(--hero-scroll-fg, 0px)),
-    0
-  );
-  transition: transform 0.22s ease-out, opacity 0.48s ease;
+}
+
+/* Olive base layer stays 100% opaque ALWAYS so "N" behind can NEVER bleed through during cross-fade! */
+.hero-cutout-olive {
+  z-index: 1;
+  opacity: 1;
 }
 
 .hero-cutout-burgundy {
+  z-index: 2;
   opacity: 0;
+  transition: opacity 0.42s ease;
 }
 
 /* Choreographed First-Screen Entrance Sequence */
@@ -736,14 +745,16 @@ button {
     }
   }
 
-  .hero-cutout-photo {
-    animation: subject-rise 1.25s 0.24s var(--ease-editorial) backwards;
+  .hero-cutout-stage {
+    animation: subject-rise 1.15s 0.22s var(--ease-editorial) backwards;
   }
   @keyframes subject-rise {
     from {
-      translate: 0 34px;
+      opacity: 0;
+      translate: 0 28px;
     }
     to {
+      opacity: 1;
       translate: 0 0;
     }
   }
@@ -4338,71 +4349,124 @@ html.is-switching-theme form {
   transition:
     background-color 0.42s ease,
     border-color 0.42s ease,
-    color 0.35s ease !important;
+    color 0.35s ease;
 }
 
-/* Navbar Dual-Swatch Palette Toggle Pill */
-.palette-toggle-btn {
-  display: inline-flex;
+/* Floating Side Color Palette Dock (Direct Olive / Royal Burgundy Switcher) */
+.side-palette-dock {
+  position: fixed;
+  right: 0.75rem;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 109;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.36rem;
-  height: 34px;
-  padding: 0 0.72rem 0 0.48rem;
+  gap: 0.32rem;
+  padding: 0.34rem;
   border-radius: 999px;
-  border: 1px solid var(--sage-line);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ivory);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: transform 0.24s var(--ease-editorial), border-color 0.25s ease, background-color 0.25s ease;
+  background: rgba(18, 25, 17, 0.88);
+  border: 1px solid rgba(204, 180, 132, 0.36);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.46);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
-.palette-toggle-btn:hover,
-.palette-toggle-btn:focus-visible {
-  border-color: var(--brass);
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-1px);
+.side-palette-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.65rem 0.44rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ivory-muted);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.24s var(--ease-editorial);
+}
+
+.side-palette-btn:hover,
+.side-palette-btn:focus-visible {
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.07);
   outline: none;
 }
 
-.palette-swatch {
-  width: 13px;
-  height: 13px;
+.side-palette-btn.is-active {
+  background: rgba(204, 180, 132, 0.18);
+  border-color: var(--brass);
+  color: var(--ivory);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.side-palette-dot {
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   flex-shrink: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.38);
-  transition: transform 0.25s var(--ease-editorial), box-shadow 0.25s ease, border-color 0.25s ease;
+  border: 1.5px solid rgba(255, 255, 255, 0.48);
+  transition: transform 0.25s var(--ease-editorial), box-shadow 0.25s ease;
 }
 
-.palette-swatch-olive {
-  background: radial-gradient(circle at 35% 35%, #b8c6a4, #4e5d40);
-  box-shadow: 0 0 0 2px var(--brass);
+.side-palette-btn.is-active .side-palette-dot {
+  transform: scale(1.12);
   border-color: #ffffff;
-  transform: scale(1.08);
+  box-shadow: 0 0 0 2px rgba(228, 191, 138, 0.45);
 }
 
-.palette-toggle-label {
-  margin-left: 0.22rem;
+.side-dot-olive {
+  background: radial-gradient(circle at 35% 35%, #c2cfa9, #4a5a3d);
 }
 
-.palette-swatch-burgundy {
-  background: radial-gradient(circle at 35% 35%, #c95c78, #5c1226);
-  margin-left: -3px;
+.side-dot-burgundy {
+  background: radial-gradient(circle at 35% 35%, #d66884, #611228);
 }
 
-html[data-theme="burgundy"] .palette-swatch-olive {
-  box-shadow: none;
-  border-color: rgba(255, 255, 255, 0.35);
-  transform: scale(0.95);
+.side-palette-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
-html[data-theme="burgundy"] .palette-swatch-burgundy {
-  box-shadow: 0 0 0 2px var(--brass);
-  border-color: #ffffff;
-  transform: scale(1.08);
+html[data-theme="burgundy"] .side-palette-dock {
+  background: rgba(32, 10, 18, 0.9);
+  border-color: rgba(228, 191, 138, 0.42);
+}
+
+@media (max-width: 768px) {
+  .side-palette-dock {
+    right: auto;
+    left: 0.85rem;
+    top: auto;
+    bottom: 0.85rem;
+    translate: none;
+    flex-direction: row;
+    padding: 0.24rem;
+    gap: 0.22rem;
+  }
+  .side-palette-btn {
+    flex-direction: row;
+    gap: 0.34rem;
+    padding: 0.38rem 0.64rem;
+  }
+  .side-palette-dot {
+    width: 11px;
+    height: 11px;
+  }
+  .side-palette-text {
+    writing-mode: horizontal-tb;
+    font-size: 0.56rem;
+    letter-spacing: 0.11em;
+  }
 }
 
 /* Floating Editorial Clinic WhatsApp Button */
@@ -4535,7 +4599,7 @@ html[data-theme="burgundy"] .nav-menu-toggle {
   border-color: rgba(228, 191, 138, 0.4);
 }
 
-@media (max-width: 1005px) {
+@media (max-width: 920px) {
   html[data-theme="burgundy"] .site-nav {
     background: rgba(29, 10, 17, 0.94);
   }
@@ -4572,18 +4636,13 @@ html[data-theme="burgundy"] #monolith-n-grad stop:nth-child(3) {
   stop-color: #8e4e5e;
 }
 
-html[data-theme="burgundy"] .hero-bg-olive {
-  opacity: 0;
+html[data-theme="burgundy"] .hero-studio-backdrop {
+  background:
+    radial-gradient(46% 32% at 50% 92%, rgba(0, 0, 0, 0.62) 0%, transparent 80%),
+    radial-gradient(46% 48% at 50% 56%, rgba(216, 120, 146, 0.16) 0%, transparent 74%);
 }
 
-html[data-theme="burgundy"] .hero-bg-burgundy {
-  opacity: 0.94;
-}
-
-html[data-theme="burgundy"] .hero-cutout-olive {
-  opacity: 0;
-}
-
+/* Keep .hero-cutout-olive at opacity: 1 underneath so Dr. Nancy stays 100% solid at every frame! */
 html[data-theme="burgundy"] .hero-cutout-burgundy {
   opacity: 1;
 }
@@ -4978,18 +5037,6 @@ html[data-theme="burgundy"] .site-footer {
   }
   .nav-end-actions {
     gap: 0.28rem;
-  }
-  .palette-toggle-btn {
-    height: 32px;
-    padding: 0 0.44rem;
-    gap: 0.2rem;
-  }
-  .palette-toggle-label {
-    display: none;
-  }
-  .palette-swatch {
-    width: 12px;
-    height: 12px;
   }
   .nav-cta {
     padding: 0.38rem 0.68rem;

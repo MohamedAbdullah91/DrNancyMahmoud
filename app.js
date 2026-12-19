@@ -16,35 +16,29 @@
   });
 
   /* ------------------------------------------------------------------------
-     0A. DOUBLE PALETTE ENGINE (OLIVE ATELIER <-> ROYAL BURGUNDY)
+     0A. DOUBLE PALETTE ENGINE (FLOATING SIDE SWITCHER: OLIVE / BURGUNDY)
      ------------------------------------------------------------------------ */
-  const paletteToggleBtn = document.getElementById('palette-toggle-btn');
-  const paletteToggleLabel = document.getElementById('palette-toggle-label');
+  const sidePaletteBtns = Array.from(document.querySelectorAll('[data-palette-choice]'));
 
   const applyColorPalette = (palette, persist = false) => {
     const isBurgundy = palette === 'burgundy';
+    const activeKey = isBurgundy ? 'burgundy' : 'olive';
+
     if (isBurgundy) {
       document.documentElement.dataset.theme = 'burgundy';
     } else {
       delete document.documentElement.dataset.theme;
     }
 
-    if (paletteToggleBtn) {
-      paletteToggleBtn.setAttribute('aria-pressed', String(isBurgundy));
-      paletteToggleBtn.setAttribute(
-        'aria-label',
-        isBurgundy
-          ? 'Switch color palette to Signature Olive'
-          : 'Switch color palette to Royal Burgundy'
-      );
-    }
-    if (paletteToggleLabel) {
-      paletteToggleLabel.textContent = isBurgundy ? 'Olive' : 'Burgundy';
-    }
+    sidePaletteBtns.forEach((btn) => {
+      const match = btn.getAttribute('data-palette-choice') === activeKey;
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-pressed', String(match));
+    });
 
     if (persist) {
       try {
-        localStorage.setItem('nancy-palette', isBurgundy ? 'burgundy' : 'olive');
+        localStorage.setItem('nancy-palette', activeKey);
       } catch {}
     }
   };
@@ -54,17 +48,19 @@
     false
   );
 
-  if (paletteToggleBtn) {
-    paletteToggleBtn.addEventListener('click', () => {
-      const next =
-        document.documentElement.dataset.theme === 'burgundy' ? 'olive' : 'burgundy';
+  sidePaletteBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.getAttribute('data-palette-choice') || 'olive';
+      const current =
+        document.documentElement.dataset.theme === 'burgundy' ? 'burgundy' : 'olive';
+      if (chosen === current) return;
       document.documentElement.classList.add('is-switching-theme');
-      applyColorPalette(next, true);
+      applyColorPalette(chosen, true);
       setTimeout(() => {
         document.documentElement.classList.remove('is-switching-theme');
       }, 480);
     });
-  }
+  });
 
   /* ------------------------------------------------------------------------
      0. RESPONSIVE MOBILE NAVIGATION MENU
@@ -951,8 +947,8 @@
       });
     }
 
-    // --- Scroll-Proximity Umm Kulthum Audio + Smooth Volume Ramp + WebAudio Spectrum ---
-    const TARGET_VOLUME = 0.8;
+    // --- Scroll-Proximity Umm Kulthum Audio + Soft Salon Volume + WebAudio Spectrum ---
+    const TARGET_VOLUME = 0.22;
     let isNearVintage = false;
     let userPausedManual = false;
     let awaitingGestureInZone = false;
@@ -1019,12 +1015,13 @@
         });
       } else if (!prefersReducedMotion.matches) {
         const t = ts * 0.0045;
+        const normVol = Math.min(1, ummAudio.volume / TARGET_VOLUME);
         tubeBars.forEach((bar, i) => {
           const wave =
             Math.sin(t + i * 0.55) * 0.45 +
             Math.sin(t * 1.7 - i * 0.35) * 0.35 +
             0.5;
-          const h = Math.max(5, Math.min(28, Math.round(5 + wave * 21 * ummAudio.volume)));
+          const h = Math.max(5, Math.min(28, Math.round(5 + wave * 20 * normVol)));
           bar.style.height = `${h}px`;
         });
       }
@@ -1098,7 +1095,7 @@
 
       ummAudio.muted = false;
       if (ummAudio.paused) {
-        ummAudio.volume = 0.04;
+        ummAudio.volume = 0.015;
       }
 
       const playPromise = ummAudio.play();

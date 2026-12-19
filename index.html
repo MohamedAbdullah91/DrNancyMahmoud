@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero/nancy-cutout.png">
+  <link rel="preload" as="image" href="assets/hero/nancy-cutout-burgundy.png">
   <link rel="stylesheet" href="styles.css">
   <script>
     try {
@@ -42,18 +44,6 @@
       <li><a href="#reviews">Reviews</a></li>
     </ul>
     <div class="nav-end-actions">
-      <button
-        type="button"
-        class="palette-toggle-btn"
-        id="palette-toggle-btn"
-        aria-label="Switch color palette to Royal Burgundy"
-        aria-pressed="false"
-        title="Switch color palette (Olive / Royal Burgundy)"
-      >
-        <span class="palette-swatch palette-swatch-olive" aria-hidden="true"></span>
-        <span class="palette-swatch palette-swatch-burgundy" aria-hidden="true"></span>
-        <span class="palette-toggle-label" id="palette-toggle-label">Burgundy</span>
-      </button>
       <a href="#concierge" class="nav-cta">Book Visit</a>
       <button
         type="button"
@@ -108,25 +98,12 @@
           </div>
         </div>
 
-        <!-- Right Column: Choreographed 3-Plane Visual Stage ("N" + Dr. Nancy) -->
+        <!-- Right Column: Choreographed 3-Plane Visual Stage ("N" Strictly Behind Solid Dr. Nancy Cutout) -->
         <div class="hero-visual-col">
           <div class="hero-stage-frame">
-            <img
-              src="assets/hero/nancy-studio-bg.jpg"
-              alt=""
-              width="864"
-              height="1152"
-              class="hero-bg-photo hero-bg-olive"
-            >
-            <img
-              src="assets/hero/nancy-studio-bg-burgundy.jpg"
-              alt=""
-              width="864"
-              height="1152"
-              class="hero-bg-photo hero-bg-burgundy"
-            >
+            <div class="hero-studio-backdrop" aria-hidden="true"></div>
 
-            <!-- Monumental High-Contrast Didone "N" with Stroke-Draw + Fill Animation -->
+            <!-- Monumental High-Contrast Didone "N" with Stroke-Draw + Fill Animation (Plane 2 — Strictly Behind Doctor) -->
             <div class="hero-giant-n-wrap" aria-hidden="true">
               <svg class="hero-giant-n" viewBox="0 0 820 760" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -149,23 +126,28 @@
               </svg>
             </div>
 
-            <!-- Foreground Cutout of Dr. Nancy Mahmoud (Olive Atelier + Royal Burgundy Cross-Fade) -->
-            <img
-              src="assets/hero/nancy-cutout.png"
-              alt="Dr. Nancy Mahmoud seated poised in a tailored suit and velvet armchair"
-              width="864"
-              height="1152"
-              fetchpriority="high"
-              class="hero-cutout-photo hero-cutout-olive"
-            >
-            <img
-              src="assets/hero/nancy-cutout-burgundy.png"
-              alt=""
-              aria-hidden="true"
-              width="864"
-              height="1152"
-              class="hero-cutout-photo hero-cutout-burgundy"
-            >
+            <!-- Plane 3 (Top): Unified Solid Foreground Stage — Base Olive stays 100% opaque while Burgundy fades over it -->
+            <div class="hero-cutout-stage">
+              <img
+                src="assets/hero/nancy-cutout.png"
+                alt="Dr. Nancy Mahmoud seated poised in a tailored suit and velvet armchair"
+                width="864"
+                height="1152"
+                fetchpriority="high"
+                decoding="sync"
+                class="hero-cutout-photo hero-cutout-olive"
+              >
+              <img
+                src="assets/hero/nancy-cutout-burgundy.png"
+                alt=""
+                aria-hidden="true"
+                width="864"
+                height="1152"
+                fetchpriority="high"
+                decoding="sync"
+                class="hero-cutout-photo hero-cutout-burgundy"
+              >
+            </div>
           </div>
         </div>
       </div>
@@ -1779,6 +1761,30 @@
       <div class="footer-copy">© 2026 Dr. Nancy Mahmoud · All Rights Reserved</div>
     </div>
   </footer>
+
+  <!-- Floating Side Color Palette Switcher (Direct Olive / Royal Burgundy Selection) -->
+  <div class="side-palette-dock" id="side-palette-dock" role="group" aria-label="Color Palette Switcher">
+    <button
+      type="button"
+      class="side-palette-btn is-active"
+      data-palette-choice="olive"
+      aria-pressed="true"
+      aria-label="Switch website palette to Olive"
+    >
+      <span class="side-palette-dot side-dot-olive" aria-hidden="true"></span>
+      <span class="side-palette-text">Olive</span>
+    </button>
+    <button
+      type="button"
+      class="side-palette-btn"
+      data-palette-choice="burgundy"
+      aria-pressed="false"
+      aria-label="Switch website palette to Burgundy"
+    >
+      <span class="side-palette-dot side-dot-burgundy" aria-hidden="true"></span>
+      <span class="side-palette-text">Burgundy</span>
+    </button>
+  </div>
 
   <!-- Floating Clinic WhatsApp Action Button (Number configured centrally in app.js) -->
   <a
