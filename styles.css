@@ -268,11 +268,11 @@ button {
 
 .nav-links a {
   display: inline-block;
-  padding: 0.44rem 0.62rem;
+  padding: 0.42rem 0.54rem;
   border-radius: 999px;
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--ivory-soft);
@@ -352,7 +352,7 @@ button {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1005px) {
   .site-nav {
     top: 0.75rem;
     width: min(92vw, 460px);
@@ -4310,8 +4310,1144 @@ textarea.field-control {
 
 @media (max-width: 560px) {
   .footer-copy {
+    font-size: 0.62rem;
+    letter-spacing: 0.09em;
+    line-height: 1.65;
+  }
+}
+
+/* ==========================================================================
+   DUAL COLOR PALETTE SWITCHER, FLOATING CLINIC WHATSAPP & ROYAL BURGUNDY THEME
+   ========================================================================== */
+
+html.is-switching-theme,
+html.is-switching-theme body,
+html.is-switching-theme section,
+html.is-switching-theme nav,
+html.is-switching-theme footer,
+html.is-switching-theme article,
+html.is-switching-theme aside,
+html.is-switching-theme form {
+  transition:
+    background-color 0.42s ease,
+    border-color 0.42s ease,
+    color 0.35s ease !important;
+}
+
+/* Navbar Dual-Swatch Palette Toggle Pill */
+.palette-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  height: 34px;
+  padding: 0 0.72rem 0 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--sage-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.24s var(--ease-editorial), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.palette-toggle-btn:hover,
+.palette-toggle-btn:focus-visible {
+  border-color: var(--brass);
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.palette-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  transition: transform 0.25s var(--ease-editorial), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.palette-swatch-olive {
+  background: radial-gradient(circle at 35% 35%, #b8c6a4, #4e5d40);
+  box-shadow: 0 0 0 2px var(--brass);
+  border-color: #ffffff;
+  transform: scale(1.08);
+}
+
+.palette-toggle-label {
+  margin-left: 0.2rem;
+}
+
+.palette-swatch-burgundy {
+  background: radial-gradient(circle at 35% 35%, #c95c78, #5c1226);
+  margin-left: -3px;
+}
+
+html[data-theme="burgundy"] .palette-swatch-olive {
+  box-shadow: none;
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: scale(0.95);
+}
+
+html[data-theme="burgundy"] .palette-toggle-label {
+  margin-left: 0.2rem;
+}
+
+.palette-swatch-burgundy {
+  box-shadow: 0 0 0 2px var(--brass);
+  border-color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* Floating Editorial Clinic WhatsApp Button */
+.floating-whatsapp-btn {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 108;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 48px;
+  padding: 0 1.1rem 0 0.45rem;
+  border-radius: 999px;
+  background: rgba(18, 25, 17, 0.92);
+  border: 1px solid rgba(204, 180, 132, 0.42);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.46),
+    0 0 0 1px rgba(37, 211, 102, 0.14);
+  color: var(--ivory);
+  transition:
+    transform 0.28s var(--ease-editorial),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    background-color 0.35s ease;
+}
+
+.floating-whatsapp-btn:hover,
+.floating-whatsapp-btn:focus-visible {
+  transform: translateY(-3px) scale(1.02);
+  border-color: #25d366;
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.56),
+    0 0 22px rgba(37, 211, 102, 0.28);
+  outline: none;
+}
+
+.wa-fab-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2be070 0%, #1da851 100%);
+  color: #ffffff;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.38);
+}
+
+.wa-fab-text {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   ROYAL BURGUNDY COUTURE PALETTE ([data-theme="burgundy"])
+   Harmonized Surfaces, Champagne-Rose Secondary Tones & High-Contrast Type
+   ========================================================================== */
+
+html[data-theme="burgundy"] {
+  --bg-void: #13070b;
+  --bg-noir: #1c0b11;
+  --bg-studio: #281019;
+  --bg-velvet: #381623;
+  --bg-card: #2b111b;
+  --bg-card-hover: #371724;
+
+  /* Secondary Palette shifts from Sage Green -> Couture Champagne-Rose & Blush Silk */
+  --sage-monolith: #d8a7b2;
+  --sage-light: #f3d7dd;
+  --sage-muted: #ac7986;
+  --sage-dim: rgba(216, 167, 178, 0.20);
+  --sage-line: rgba(216, 167, 178, 0.28);
+
+  /* Crisp Pearl-Blush Ivory & Warm Rose-Champagne Gold */
+  --ivory: #fcf3f4;
+  --ivory-soft: rgba(252, 243, 244, 0.82);
+  --ivory-muted: rgba(252, 243, 244, 0.58);
+  --brass: #e4bf8a;
+  --brass-soft: rgba(228, 191, 138, 0.24);
+
+  /* Whiteboard Blush-Parchment & Deep Bordeaux Ink */
+  --board-bg: #f3e8ea;
+  --board-paper: #fdf9fa;
+  --board-ink: #290d16;
+  --board-ink-muted: #693f4c;
+  --board-grid: rgba(88, 22, 42, 0.08);
+  --tape-olive: rgba(182, 104, 124, 0.58);
+  --tape-warm: rgba(224, 188, 142, 0.68);
+}
+
+html[data-theme="burgundy"] .cursor-follower {
+  border-color: rgba(243, 215, 221, 0.65);
+  background: rgba(34, 11, 19, 0.3);
+}
+
+html[data-theme="burgundy"] .cursor-follower.is-expanded {
+  background: rgba(44, 14, 24, 0.88);
+  border-color: var(--brass);
+}
+
+html[data-theme="burgundy"] .site-nav {
+  background: rgba(29, 10, 17, 0.8);
+  border-color: rgba(228, 191, 138, 0.26);
+}
+
+html[data-theme="burgundy"] .nav-links a:hover,
+html[data-theme="burgundy"] .nav-links a:focus-visible {
+  background: rgba(216, 167, 178, 0.18);
+}
+
+html[data-theme="burgundy"] .nav-cta {
+  background: var(--sage-light);
+  color: #1c0b11;
+}
+
+html[data-theme="burgundy"] .nav-cta:hover,
+html[data-theme="burgundy"] .nav-cta:focus-visible {
+  background: var(--brass);
+  color: #1c0b11;
+}
+
+html[data-theme="burgundy"] .nav-menu-toggle {
+  background: rgba(48, 17, 28, 0.94);
+  border-color: rgba(228, 191, 138, 0.4);
+}
+
+@media (max-width: 1005px) {
+  html[data-theme="burgundy"] .site-nav {
+    background: rgba(29, 10, 17, 0.94);
+  }
+  html[data-theme="burgundy"] .nav-links {
+    background: #1a090f;
+    border-color: rgba(228, 191, 138, 0.36);
+  }
+}
+
+html[data-theme="burgundy"] .floating-whatsapp-btn {
+  background: rgba(34, 11, 19, 0.93);
+  border-color: rgba(228, 191, 138, 0.46);
+}
+
+/* Hero in Royal Burgundy */
+html[data-theme="burgundy"] .hero-poster {
+  background:
+    radial-gradient(56% 60% at 70% 54%, #52182a 0%, #2c0d17 48%, #16070c 100%);
+}
+
+html[data-theme="burgundy"] .hero-ambient-glow {
+  background: radial-gradient(circle, rgba(228, 191, 138, 0.18) 0%, rgba(216, 120, 146, 0.12) 46%, transparent 72%);
+}
+
+html[data-theme="burgundy"] #monolith-n-grad stop:nth-child(1) {
+  stop-color: #f3d7dd;
+}
+
+html[data-theme="burgundy"] #monolith-n-grad stop:nth-child(2) {
+  stop-color: #d29ca8;
+}
+
+html[data-theme="burgundy"] #monolith-n-grad stop:nth-child(3) {
+  stop-color: #8e4e5e;
+}
+
+html[data-theme="burgundy"] .hero-bg-photo {
+  opacity: 0.42;
+  filter: sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.82);
+}
+
+html[data-theme="burgundy"] .hero-btn-primary {
+  color: #1a080e;
+}
+
+/* Book Section in Royal Burgundy */
+html[data-theme="burgundy"] .book-section {
+  background:
+    radial-gradient(45% 50% at 18% 38%, rgba(201, 102, 126, 0.14), transparent 70%),
+    var(--bg-noir);
+}
+
+html[data-theme="burgundy"] .bio-Arabic-note {
+  background: rgba(216, 167, 178, 0.09);
+}
+
+/* Style Whiteboard in Royal Burgundy */
+html[data-theme="burgundy"] .whiteboard-section {
+  background-color: var(--board-bg);
+  background-image:
+    radial-gradient(var(--board-grid) 1.15px, transparent 1.15px),
+    linear-gradient(180deg, rgba(255, 250, 251, 0.55), rgba(235, 220, 224, 0.55));
+  border-block-color: rgba(88, 22, 42, 0.16);
+}
+
+html[data-theme="burgundy"] .whiteboard-section .chapter-header.whiteboard-header-row {
+  border-bottom-color: rgba(88, 22, 42, 0.18);
+}
+
+html[data-theme="burgundy"] .whiteboard-section .chapter-num {
+  color: #82243c;
+}
+
+html[data-theme="burgundy"] .whiteboard-section .chapter-title em {
+  color: #63172b;
+}
+
+html[data-theme="burgundy"] .randomize-btn {
+  border-color: #2e0d18;
+  background: #2e0d18;
+  color: var(--ivory);
+  box-shadow: 0 8px 20px rgba(46, 13, 24, 0.22);
+}
+
+html[data-theme="burgundy"] .randomize-btn:hover,
+html[data-theme="burgundy"] .randomize-btn:focus-visible {
+  background: #4b1728;
+}
+
+html[data-theme="burgundy"] .repin-btn {
+  border-color: rgba(75, 23, 40, 0.42);
+  color: var(--board-ink);
+}
+
+html[data-theme="burgundy"] .atelier-whiteboard {
+  background:
+    radial-gradient(rgba(88, 22, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(145deg, #fdfafa 0%, #f4eaec 100%);
+  background-size: 20px 20px, 100% 100%;
+  border-color: #e4d4d7;
+}
+
+html[data-theme="burgundy"] .board-scribble-svg path,
+html[data-theme="burgundy"] .board-scribble-svg circle {
+  stroke: #7a2239;
+}
+
+html[data-theme="burgundy"] .sticker-zoom-btn {
+  background: rgba(44, 14, 24, 0.8);
+}
+
+/* 3D Outfits Wardrobe in Royal Burgundy */
+html[data-theme="burgundy"] .outfits-section {
+  background:
+    radial-gradient(50% 48% at 50% 52%, rgba(228, 191, 138, 0.13) 0%, rgba(88, 24, 42, 0.45) 44%, transparent 76%),
+    linear-gradient(180deg, #16070c 0%, #240c15 50%, #16070c 100%);
+}
+
+html[data-theme="burgundy"] .outfit-bottom-overlay {
+  background: linear-gradient(180deg, transparent 0%, rgba(22, 7, 12, 0.93) 100%);
+}
+
+html[data-theme="burgundy"] .outfits-control-deck {
+  background: rgba(44, 15, 25, 0.84);
+}
+
+/* Golden Era Heritage in Royal Burgundy */
+html[data-theme="burgundy"] .vintage-section {
+  background:
+    radial-gradient(52% 48% at 72% 40%, rgba(228, 185, 118, 0.15) 0%, transparent 70%),
+    radial-gradient(45% 50% at 22% 60%, rgba(145, 32, 58, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, #15070b 0%, #260d15 48%, #15070b 100%);
+}
+
+html[data-theme="burgundy"] .turntable-console {
+  background:
+    radial-gradient(75% 75% at 50% 35%, rgba(228, 191, 138, 0.12) 0%, transparent 70%),
+    linear-gradient(155deg, #2f111b 0%, #19080e 100%);
+}
+
+/* Clinical Identity Showcase in Royal Burgundy Couture */
+html[data-theme="burgundy"] .clinic-poster-section {
+  background:
+    radial-gradient(48% 56% at 52% 62%, #6e3144 0%, #4d1e2d 52%, #32111c 100%);
+}
+
+html[data-theme="burgundy"] .clinic-leaf-accent {
+  fill: #e4bf8a;
+}
+
+html[data-theme="burgundy"] .clinic-wordmark-svg text {
+  fill: rgba(252, 243, 244, 0.93);
+}
+
+html[data-theme="burgundy"] .clinic-arrow-tile {
+  background: #fcf3f4;
+  color: #290d16;
+}
+
+html[data-theme="burgundy"] .clinic-arrow-tile:hover,
+html[data-theme="burgundy"] .clinic-arrow-tile:focus-visible {
+  background: #e4bf8a;
+  color: #1c0b11;
+}
+
+html[data-theme="burgundy"] .clinic-tool-tile {
+  background: rgba(252, 245, 246, 0.95);
+  color: #7d1e38;
+}
+
+/* Clinical Cases Before & After in Royal Burgundy */
+html[data-theme="burgundy"] .cases-section {
+  background:
+    radial-gradient(50% 50% at 80% 20%, rgba(201, 102, 126, 0.12), transparent 70%),
+    var(--bg-noir);
+}
+
+html[data-theme="burgundy"] .case-tab-btn.is-active {
+  background: linear-gradient(135deg, rgba(216, 167, 178, 0.24), rgba(58, 20, 33, 0.96));
+}
+
+html[data-theme="burgundy"] .ba-viewport {
+  background: #120609;
+}
+
+html[data-theme="burgundy"] .ba-badge {
+  background: rgba(24, 8, 13, 0.82);
+}
+
+html[data-theme="burgundy"] .ba-knob {
+  background: rgba(32, 11, 18, 0.9);
+}
+
+/* Revolving Photo Wheel in Royal Burgundy */
+html[data-theme="burgundy"] .wheel-poster-section {
+  background: #fcf5f6;
+  color: #290d16;
+  border-block-color: rgba(88, 22, 42, 0.1);
+}
+
+html[data-theme="burgundy"] .wheel-hub-kicker,
+html[data-theme="burgundy"] .wheel-editorial-title {
+  color: #290d16;
+}
+
+html[data-theme="burgundy"] .wheel-hub-lead {
+  color: #4a1c2b;
+}
+
+html[data-theme="burgundy"] .wheel-editorial-num {
+  color: #8f2440;
+}
+
+html[data-theme="burgundy"] .wheel-editorial-title em {
+  color: #7d1e38;
+}
+
+html[data-theme="burgundy"] .wheel-editorial-desc {
+  color: #5e3844;
+}
+
+html[data-theme="burgundy"] .wheel-pause-toggle {
+  border-color: rgba(88, 22, 42, 0.24);
+  color: #290d16;
+}
+
+html[data-theme="burgundy"] .wheel-golden-cta {
+  color: #8f2440;
+  border-bottom-color: rgba(143, 36, 64, 0.36);
+  text-shadow: 0 2px 14px rgba(143, 36, 64, 0.18);
+}
+
+html[data-theme="burgundy"] .wheel-golden-cta:hover,
+html[data-theme="burgundy"] .wheel-golden-cta:focus-visible {
+  color: #63152a;
+}
+
+/* Reviews in Royal Burgundy */
+html[data-theme="burgundy"] .reviews-section {
+  background:
+    radial-gradient(55% 45% at 50% 0%, rgba(228, 191, 138, 0.11), transparent 72%),
+    #16070c;
+}
+
+html[data-theme="burgundy"] .review-card {
+  background: linear-gradient(165deg, rgba(46, 16, 26, 0.96), rgba(29, 10, 17, 0.96));
+  border-color: rgba(216, 167, 178, 0.24);
+}
+
+html[data-theme="burgundy"] .review-card.is-featured {
+  background: linear-gradient(155deg, #471727 0%, #260c15 100%);
+  border-color: rgba(228, 191, 138, 0.48);
+}
+
+/* Clinic Booking Form, Lightbox & Footer in Royal Burgundy */
+html[data-theme="burgundy"] .concierge-section {
+  background:
+    radial-gradient(50% 60% at 15% 80%, rgba(201, 102, 126, 0.13), transparent 70%),
+    var(--bg-noir);
+}
+
+html[data-theme="burgundy"] .intent-label {
+  background: rgba(26, 9, 15, 0.62);
+}
+
+html[data-theme="burgundy"] .intent-option input:checked + .intent-label {
+  background: linear-gradient(135deg, rgba(216, 167, 178, 0.24), rgba(228, 191, 138, 0.16));
+}
+
+html[data-theme="burgundy"] .field-control {
+  background: rgba(19, 7, 11, 0.78);
+  border-color: rgba(216, 167, 178, 0.34);
+}
+
+html[data-theme="burgundy"] .field-control:focus-visible {
+  background: rgba(19, 7, 11, 0.96);
+}
+
+html[data-theme="burgundy"] .vip-pass-card {
+  background:
+    radial-gradient(80% 80% at 100% 0%, rgba(228, 191, 138, 0.2), transparent 60%),
+    linear-gradient(155deg, #3e1422 0%, #200a12 100%);
+}
+
+html[data-theme="burgundy"] .photo-lightbox {
+  background: rgba(25, 9, 15, 0.96);
+}
+
+html[data-theme="burgundy"] .site-footer {
+  background: #100508;
+}
+
+/* ==========================================================================
+   MINIMAL, COMPACT MOBILE REFINEMENT LAYER (@media (max-width: 640px))
+   Keeps mobile UI understated, jewel-sized, light, and effortless to browse
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  /* Compact Top Navbar & Dual-Swatch Toggle */
+  .site-nav {
+    top: 0.55rem;
+    width: min(94vw, 430px);
+    padding: 0.3rem 0.38rem 0.3rem 0.55rem;
+    gap: 0.25rem;
+  }
+  .nav-brand {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    gap: 0.38rem;
+    padding: 0.25rem 0.3rem 0.25rem 0.15rem;
+  }
+  .nav-monogram {
+    width: 21px;
+    height: 21px;
+    font-size: 0.7rem;
+  }
+  .nav-end-actions {
+    gap: 0.28rem;
+  }
+  .palette-toggle-btn {
+    height: 32px;
+    padding: 0 0.44rem;
+    gap: 0.2rem;
+  }
+  .palette-toggle-label {
+    display: none;
+  }
+  .palette-swatch {
+    width: 12px;
+    height: 12px;
+  }
+  .nav-cta {
+    padding: 0.38rem 0.68rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.11em;
+  }
+  .nav-menu-toggle {
+    width: 34px;
+    height: 34px;
+    gap: 4px;
+  }
+  .nav-menu-toggle span {
+    width: 14px;
+    height: 1.75px;
+  }
+  .site-nav.is-menu-open .nav-menu-toggle span:first-child {
+    transform: translateY(2.85px) rotate(45deg);
+  }
+  .site-nav.is-menu-open .nav-menu-toggle span:last-child {
+    transform: translateY(-2.85px) rotate(-45deg);
+  }
+  .nav-links {
+    padding: 0.55rem;
+    border-radius: 16px;
+  }
+  .nav-links a {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.72rem;
+  }
+
+  /* Compact Circular Floating WhatsApp Jewel on Mobile */
+  .floating-whatsapp-btn {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .wa-fab-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .wa-fab-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .wa-fab-text {
+    display: none;
+  }
+
+  /* Global Mobile Section Rhythm & Chapter Headers */
+  .book-section,
+  .whiteboard-section,
+  .outfits-section,
+  .vintage-section,
+  .cases-section,
+  .reviews-section,
+  .concierge-section {
+    padding-block: 2.65rem;
+  }
+  .chapter-header {
+    gap: 0.45rem;
+    margin-bottom: 1.45rem;
+    padding-bottom: 0.9rem;
+  }
+  .chapter-num {
+    font-size: 1.35rem;
+  }
+  .chapter-kicker {
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    margin-bottom: 0.25rem;
+  }
+  .chapter-title {
+    font-size: clamp(1.48rem, 6.2vw, 1.85rem);
+  }
+  .chapter-aside {
+    font-size: 0.76rem;
+    line-height: 1.52;
+    max-width: 100%;
+  }
+
+  /* 00. Hero — Sleek, Compact Single-Screen Mobile Composition */
+  .hero-poster {
+    padding-top: 4.1rem;
+  }
+  .hero-modern-grid {
+    gap: 1rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.64rem;
+    gap: 0.45rem;
+    margin-bottom: 0.6rem;
+  }
+  .hero-eyebrow-line {
+    width: 22px;
+  }
+  .hero-eyebrow [lang="ar"] {
+    font-size: 0.78rem;
+  }
+  .hero-headline {
+    font-size: clamp(1.78rem, 7.6vw, 2.2rem);
+    margin-bottom: 0.7rem;
+  }
+  .hero-brief {
+    font-size: 0.81rem;
+    line-height: 1.58;
+    margin-bottom: 1.1rem;
+  }
+  .hero-cta-group {
+    gap: 0.7rem 1rem;
+  }
+  .hero-btn-primary {
+    width: auto;
+    padding: 0.65rem 1.15rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+  }
+  .hero-btn-secondary {
     font-size: 0.66rem;
     letter-spacing: 0.11em;
-    line-height: 1.7;
+    padding: 0.4rem 0.15rem;
+  }
+  .hero-stage-frame {
+    height: min(39svh, 295px);
+    max-width: 255px;
+  }
+
+  /* 01. Book & Book Fair Slideshow */
+  .book-spread {
+    gap: 1.35rem;
+  }
+  .book-main-photo-btn {
+    width: min(220px, 64vw);
+    border-radius: 18px;
+  }
+  .book-narrative {
+    gap: 0.85rem;
+  }
+  .arabic-book-title {
+    font-size: 1.25rem;
+  }
+  .bio-lead {
+    font-size: 1.02rem;
+    line-height: 1.4;
+  }
+  .bio-copy {
+    font-size: 0.81rem;
+    line-height: 1.62;
+  }
+  .bio-Arabic-note {
+    padding: 0.78rem 0.9rem;
+    font-size: 0.8rem;
+    line-height: 1.68;
+  }
+  .fair-strip-header {
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .fair-strip-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+  }
+  .fair-ctrl-btn {
+    width: 31px;
+    height: 31px;
+    font-size: 0.72rem;
+  }
+  .fair-slideshow-track {
+    gap: 0.65rem;
+  }
+  .fair-slide {
+    flex: 0 0 132px;
+    border-radius: 12px;
+  }
+
+  /* 02. Style Whiteboard */
+  .whiteboard-section .chapter-header.whiteboard-header-row {
+    gap: 0.55rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+  .whiteboard-header-row .chapter-num {
+    font-size: 1.2rem;
+  }
+  .whiteboard-header-row .chapter-title {
+    font-size: 1.35rem;
+  }
+  .whiteboard-header-row .randomize-btn,
+  .whiteboard-header-row .repin-btn {
+    min-height: 32px;
+    padding: 0.36rem 0.68rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.09em;
+  }
+  .atelier-whiteboard {
+    border-width: 4px;
+    border-radius: 18px;
+    padding: 1.05rem 0.7rem;
+  }
+  .board-grid {
+    gap: 0.85rem 0.6rem;
+  }
+  .sticker-card {
+    padding: 0.32rem 0.32rem 0.52rem;
+  }
+  .washi-tape {
+    width: 46px;
+    height: 13px;
+    top: -6px;
+  }
+  .sticker-zoom-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+    top: 0.35rem;
+    right: 0.35rem;
+  }
+  .sticker-meta {
+    margin-top: 0.38rem;
+  }
+  .sticker-title {
+    font-size: 0.78rem;
+  }
+
+  /* 03. 3D Revolving Outfits */
+  .outfits-3d-viewport {
+    --card-w: 146px;
+    --card-h: 202px;
+    height: 238px;
+  }
+  .outfit-face {
+    border-radius: 16px;
+  }
+  .outfit-mini-inset {
+    width: 32px;
+    height: 42px;
+    top: 0.4rem;
+    right: 0.4rem;
+  }
+  .outfit-bottom-overlay {
+    padding: 1.2rem 0.55rem 0.5rem;
+  }
+  .outfit-card-title {
+    font-size: 0.82rem;
+  }
+  .outfit-card-cta {
+    font-size: 0.46rem;
+    letter-spacing: 0.09em;
+  }
+  .outfits-control-deck {
+    margin-top: 0.95rem;
+    padding: 0.78rem 0.85rem;
+    border-radius: 16px;
+    gap: 0.65rem;
+  }
+  .outfit-active-info h3 {
+    font-size: 1.02rem;
+  }
+  .outfit-active-info p {
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+  .orbit-nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+  .wear-toggle-btn {
+    min-height: 36px;
+    padding: 0.42rem 0.82rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* 04. Golden Era Heritage */
+  .vintage-stage-grid {
+    gap: 1.35rem;
+  }
+  .turntable-console {
+    padding: 1rem 0.9rem;
+    border-radius: 18px;
+    gap: 0.75rem;
+  }
+  .turntable-deck {
+    width: min(176px, 50vw);
+  }
+  .vinyl-tonearm {
+    width: 62px;
+    height: 122px;
+    transform-origin: 47px 16px;
+  }
+  .tube-visualizer {
+    height: 22px;
+    max-width: 165px;
+  }
+  .umm-lyric-verse {
+    font-size: 1.02rem;
+  }
+  .umm-credit-line {
+    font-size: 0.68rem;
+  }
+  .vinyl-play-btn {
+    min-height: 36px;
+    padding: 0.44rem 1rem;
+    font-size: 0.62rem;
+  }
+  .vinyl-status-note {
+    font-size: 0.64rem;
+  }
+  .darkroom-stack-stage {
+    gap: 0.85rem;
+  }
+  .darkroom-deck {
+    width: min(228px, 64vw);
+  }
+  .darkroom-card {
+    padding: 0.52rem;
+  }
+  .darkroom-step-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.82rem;
+  }
+  .darkroom-counter {
+    font-size: 0.82rem;
+  }
+  .film-reel-wrap {
+    margin-top: 1.6rem;
+  }
+  .film-strip-outer {
+    padding-block: 14px;
+  }
+  .film-frame-btn {
+    width: 76px;
+  }
+
+  /* Clinical Identity Poster */
+  .clinic-poster-section {
+    min-height: 415px;
+    padding: 2rem 0.85rem 0.9rem;
+  }
+  .clinic-wordmark-layer {
+    top: 2rem;
+  }
+  .clinic-mid-callout {
+    margin-top: calc(25.5vw + 0.85rem);
+    max-width: 190px;
+  }
+  .clinic-callout-title {
+    font-size: 1.02rem;
+  }
+  .clinic-arrow-tile {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+  .clinic-callout-sub {
+    font-size: 0.7rem;
+  }
+  .clinic-doctor-stage {
+    height: 244px;
+  }
+  .clinic-tool-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .clinic-tool-tile svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* 05. Clinical Before & After Cases */
+  .cases-studio-layout {
+    gap: 1rem;
+  }
+  .case-tab-btn {
+    min-width: 176px;
+    padding: 0.62rem 0.75rem;
+    border-radius: 12px;
+    gap: 0.55rem;
+  }
+  .case-tab-num {
+    font-size: 0.94rem;
+  }
+  .case-tab-name {
+    font-size: 0.76rem;
+  }
+  .case-tab-sub {
+    font-size: 0.6rem;
+  }
+  .ba-theatre {
+    padding: 0.65rem;
+    border-radius: 18px;
+  }
+  .ba-knob {
+    width: 36px;
+    height: 36px;
+    font-size: 0.66rem;
+  }
+  .ba-range-control {
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    gap: 0.65rem;
+  }
+  .ba-case-specs {
+    gap: 0.6rem 1rem;
+  }
+  .ba-spec-item span {
+    font-size: 0.56rem;
+  }
+  .ba-spec-item strong {
+    font-size: 0.75rem;
+  }
+
+  /* 06. Revolving Photo Wheel */
+  .wheel-poster-section {
+    padding-block: 2rem 1.5rem;
+    gap: 0.45rem;
+  }
+  .wheel-editorial-num {
+    font-size: 1.4rem;
+  }
+  .wheel-editorial-title {
+    font-size: 1.42rem;
+  }
+  .wheel-editorial-desc {
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+  .wheel-pause-toggle {
+    padding: 0.36rem 0.75rem;
+    font-size: 0.6rem;
+  }
+  .wheel-svg-stage {
+    height: clamp(300px, 82vw, 385px);
+  }
+  .wheel-inner-hub {
+    left: 0.35rem;
+    max-width: 72px;
+  }
+  .wheel-hub-kicker {
+    font-size: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+  .wheel-hub-lead {
+    font-size: 0.46rem;
+  }
+  .wheel-golden-cta {
+    font-size: 0.68rem;
+  }
+
+  /* 07. Reviews */
+  .reviews-grid {
+    gap: 0.75rem;
+  }
+  .review-card {
+    padding: 1rem 1.05rem;
+    border-radius: 16px;
+    gap: 0.75rem;
+  }
+  .review-card::before {
+    font-size: 3.6rem;
+    bottom: 1.6rem;
+  }
+  .review-stars {
+    font-size: 0.72rem;
+  }
+  .review-quote-ar {
+    font-size: 0.82rem;
+    line-height: 1.68;
+    margin-top: 0.45rem;
+  }
+  .review-author {
+    padding-top: 0.65rem;
+  }
+  .review-author-name {
+    font-size: 0.82rem;
+  }
+  .review-author-city {
+    font-size: 0.72rem;
+  }
+
+  /* 08. Clinic Booking Form & Live Appointment Card */
+  .concierge-grid {
+    gap: 1.25rem;
+  }
+  .concierge-form {
+    padding: 1.05rem;
+    border-radius: 18px;
+  }
+  .intent-fieldset {
+    margin-bottom: 1.15rem;
+  }
+  .intent-legend {
+    font-size: 0.64rem;
+    margin-bottom: 0.55rem;
+  }
+  .intent-options {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.45rem;
+  }
+  .intent-label {
+    padding: 0.55rem 0.6rem;
+    min-height: 44px;
+    border-radius: 10px;
+  }
+  .intent-label strong {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+  .intent-label span {
+    font-size: 0.62rem;
+  }
+  .form-row-2 {
+    gap: 0.75rem;
+  }
+  .field-group {
+    margin-block-end: 0.85rem;
+    gap: 0.25rem;
+  }
+  .field-group label {
+    font-size: 0.66rem;
+  }
+  .field-hint {
+    font-size: 0.68rem;
+  }
+  .field-control {
+    min-height: 42px;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+  textarea.field-control {
+    min-height: 76px;
+  }
+  .submit-atelier-btn {
+    min-height: 44px;
+    padding: 0.68rem 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+  }
+  .vip-pass-card {
+    padding: 1.05rem;
+    border-radius: 18px;
+  }
+  .pass-header {
+    padding-bottom: 0.85rem;
+  }
+  .pass-monogram {
+    font-size: 1.75rem;
+  }
+  .pass-serial {
+    font-size: 0.56rem;
+  }
+  .pass-body {
+    padding-block: 0.9rem;
+    gap: 0.7rem;
+  }
+  .pass-guest-name {
+    font-size: 1.28rem;
+    min-height: 1.6rem;
+  }
+  .pass-meta-val {
+    font-size: 0.8rem;
+  }
+  .pass-footer {
+    padding-top: 0.85rem;
+    gap: 0.55rem;
+  }
+  .direct-pill {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.64rem;
+  }
+
+  /* Compact Footer */
+  .site-footer {
+    padding: 1.9rem 0 1.5rem;
+  }
+  .footer-inner {
+    gap: 0.85rem;
+  }
+  .footer-n {
+    font-size: 1.75rem;
   }
 }

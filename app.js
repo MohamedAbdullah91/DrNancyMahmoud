@@ -5,6 +5,67 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Central Clinic WhatsApp Number — update this single string when the new clinic number arrives!
+  const CLINIC_WHATSAPP_NUMBER = '201032831035';
+  const DEFAULT_WA_GREETING = encodeURIComponent(
+    'مرحباً عيادة د. نانسي محمود، أود الاستفسار عن حجز موعد'
+  );
+
+  document.querySelectorAll('[data-clinic-whatsapp]').forEach((link) => {
+    link.href = `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${DEFAULT_WA_GREETING}`;
+  });
+
+  /* ------------------------------------------------------------------------
+     0A. DOUBLE PALETTE ENGINE (OLIVE ATELIER <-> ROYAL BURGUNDY)
+     ------------------------------------------------------------------------ */
+  const paletteToggleBtn = document.getElementById('palette-toggle-btn');
+  const paletteToggleLabel = document.getElementById('palette-toggle-label');
+
+  const applyColorPalette = (palette, persist = false) => {
+    const isBurgundy = palette === 'burgundy';
+    if (isBurgundy) {
+      document.documentElement.dataset.theme = 'burgundy';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+
+    if (paletteToggleBtn) {
+      paletteToggleBtn.setAttribute('aria-pressed', String(isBurgundy));
+      paletteToggleBtn.setAttribute(
+        'aria-label',
+        isBurgundy
+          ? 'Switch color palette to Signature Olive'
+          : 'Switch color palette to Royal Burgundy'
+      );
+    }
+    if (paletteToggleLabel) {
+      paletteToggleLabel.textContent = isBurgundy ? 'Olive' : 'Burgundy';
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem('nancy-palette', isBurgundy ? 'burgundy' : 'olive');
+      } catch {}
+    }
+  };
+
+  applyColorPalette(
+    document.documentElement.dataset.theme === 'burgundy' ? 'burgundy' : 'olive',
+    false
+  );
+
+  if (paletteToggleBtn) {
+    paletteToggleBtn.addEventListener('click', () => {
+      const next =
+        document.documentElement.dataset.theme === 'burgundy' ? 'olive' : 'burgundy';
+      document.documentElement.classList.add('is-switching-theme');
+      applyColorPalette(next, true);
+      setTimeout(() => {
+        document.documentElement.classList.remove('is-switching-theme');
+      }, 480);
+    });
+  }
+
   /* ------------------------------------------------------------------------
      0. RESPONSIVE MOBILE NAVIGATION MENU
      ------------------------------------------------------------------------ */
@@ -1803,11 +1864,11 @@
         const msg = document.createElement('span');
         msg.textContent = `Thank you, ${patient}! Your clinic booking request (#${serial}) is ready. `;
         const waLink = document.createElement('a');
-        waLink.href = `https://wa.me/201032831035?text=${waMessage}`;
+        waLink.href = `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${waMessage}`;
         waLink.target = '_blank';
         waLink.rel = 'noopener noreferrer';
         waLink.style.textDecoration = 'underline';
-        waLink.style.color = '#ccb484';
+        waLink.style.color = 'var(--brass)';
         waLink.style.fontWeight = '700';
         waLink.textContent = 'Confirm appointment directly via Clinic WhatsApp →';
         statusBanner.append(msg, waLink);
