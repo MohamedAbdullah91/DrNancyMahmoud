@@ -116,7 +116,14 @@
               alt=""
               width="864"
               height="1152"
-              class="hero-bg-photo"
+              class="hero-bg-photo hero-bg-olive"
+            >
+            <img
+              src="assets/hero/nancy-studio-bg-burgundy.jpg"
+              alt=""
+              width="864"
+              height="1152"
+              class="hero-bg-photo hero-bg-burgundy"
             >
 
             <!-- Monumental High-Contrast Didone "N" with Stroke-Draw + Fill Animation -->
@@ -142,14 +149,22 @@
               </svg>
             </div>
 
-            <!-- Foreground Cutout of Dr. Nancy Mahmoud on the Olive Velvet Armchair -->
+            <!-- Foreground Cutout of Dr. Nancy Mahmoud (Olive Atelier + Royal Burgundy Cross-Fade) -->
             <img
               src="assets/hero/nancy-cutout.png"
-              alt="Dr. Nancy Mahmoud seated poised in an olive velvet armchair"
+              alt="Dr. Nancy Mahmoud seated poised in a tailored suit and velvet armchair"
               width="864"
               height="1152"
               fetchpriority="high"
-              class="hero-cutout-photo"
+              class="hero-cutout-photo hero-cutout-olive"
+            >
+            <img
+              src="assets/hero/nancy-cutout-burgundy.png"
+              alt=""
+              aria-hidden="true"
+              width="864"
+              height="1152"
+              class="hero-cutout-photo hero-cutout-burgundy"
             >
           </div>
         </div>
@@ -1701,6 +1716,48 @@
                     <span>Call Clinic · 0102 300 5548</span>
                   </a>
                 </div>
+              </div>
+            </div>
+
+            <!-- Clinic Location & Interactive Google Maps Card (Under Appointment Summary) -->
+            <div class="clinic-location-card" id="clinic-location-card">
+              <div class="clinic-loc-header">
+                <div class="clinic-loc-title-group">
+                  <span class="clinic-loc-pin" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                      <path d="M12 21s-7-5.75-7-11a7 7 0 1 1 14 0c0 5.25-7 11-7 11z"/>
+                      <circle cx="12" cy="10" r="2.6"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="pass-field-lbl">Clinic Location · Google Maps</span>
+                    <h3 class="clinic-loc-heading">Ard El-Golf, Heliopolis · Cairo</h3>
+                  </div>
+                </div>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&amp;query=5+El+Nozha+Bridge+St,+Ard+El+Golf,+Heliopolis,+Cairo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="clinic-directions-btn"
+                  aria-label="Open Nancy Dental Clinic location in Google Maps"
+                >
+                  <span>Directions</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <p class="clinic-loc-address" lang="ar">
+                ٥ شارع كوبري النزهة — أرض الجولف، مصر الجديدة، القاهرة
+              </p>
+
+              <div class="clinic-map-frame">
+                <iframe
+                  src="https://maps.google.com/maps?q=30.0841,31.3406+(Nancy+Dental+Clinic)&amp;hl=en&amp;z=16&amp;output=embed"
+                  title="Nancy Dental Clinic Location on Google Maps — 5 El-Nozha Bridge St., Ard El-Golf, Heliopolis, Cairo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
               </div>
             </div>
           </aside>

@@ -603,6 +603,11 @@ button {
   mask-image: radial-gradient(47% 46% at 50% 64%, #000 34%, transparent 94%);
   -webkit-mask-image: radial-gradient(47% 46% at 50% 64%, #000 34%, transparent 94%);
   opacity: 0.94;
+  transition: opacity 0.48s ease;
+}
+
+.hero-bg-burgundy {
+  opacity: 0;
 }
 
 .hero-giant-n-wrap {
@@ -654,7 +659,11 @@ button {
     calc(var(--my, 0) * 6px + var(--hero-scroll-fg, 0px)),
     0
   );
-  transition: transform 0.22s ease-out;
+  transition: transform 0.22s ease-out, opacity 0.48s ease;
+}
+
+.hero-cutout-burgundy {
+  opacity: 0;
 }
 
 /* Choreographed First-Screen Entrance Sequence */
@@ -728,16 +737,14 @@ button {
   }
 
   .hero-cutout-photo {
-    animation: subject-rise 1.25s 0.24s var(--ease-editorial) both;
+    animation: subject-rise 1.25s 0.24s var(--ease-editorial) backwards;
   }
   @keyframes subject-rise {
     from {
-      opacity: 0;
-      transform: translateY(34px) scale(0.98);
+      translate: 0 34px;
     }
     to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+      translate: 0 0;
     }
   }
 }
@@ -4378,7 +4385,7 @@ html.is-switching-theme form {
 }
 
 .palette-toggle-label {
-  margin-left: 0.2rem;
+  margin-left: 0.22rem;
 }
 
 .palette-swatch-burgundy {
@@ -4392,11 +4399,7 @@ html[data-theme="burgundy"] .palette-swatch-olive {
   transform: scale(0.95);
 }
 
-html[data-theme="burgundy"] .palette-toggle-label {
-  margin-left: 0.2rem;
-}
-
-.palette-swatch-burgundy {
+html[data-theme="burgundy"] .palette-swatch-burgundy {
   box-shadow: 0 0 0 2px var(--brass);
   border-color: #ffffff;
   transform: scale(1.08);
@@ -4569,9 +4572,20 @@ html[data-theme="burgundy"] #monolith-n-grad stop:nth-child(3) {
   stop-color: #8e4e5e;
 }
 
-html[data-theme="burgundy"] .hero-bg-photo {
-  opacity: 0.42;
-  filter: sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.82);
+html[data-theme="burgundy"] .hero-bg-olive {
+  opacity: 0;
+}
+
+html[data-theme="burgundy"] .hero-bg-burgundy {
+  opacity: 0.94;
+}
+
+html[data-theme="burgundy"] .hero-cutout-olive {
+  opacity: 0;
+}
+
+html[data-theme="burgundy"] .hero-cutout-burgundy {
+  opacity: 1;
 }
 
 html[data-theme="burgundy"] .hero-btn-primary {
@@ -4811,7 +4825,8 @@ html[data-theme="burgundy"] .field-control:focus-visible {
   background: rgba(19, 7, 11, 0.96);
 }
 
-html[data-theme="burgundy"] .vip-pass-card {
+html[data-theme="burgundy"] .vip-pass-card,
+html[data-theme="burgundy"] .clinic-location-card {
   background:
     radial-gradient(80% 80% at 100% 0%, rgba(228, 191, 138, 0.2), transparent 60%),
     linear-gradient(155deg, #3e1422 0%, #200a12 100%);
@@ -4823,6 +4838,118 @@ html[data-theme="burgundy"] .photo-lightbox {
 
 html[data-theme="burgundy"] .site-footer {
   background: #100508;
+}
+
+/* Clinic Location & Google Maps Card Under Appointment Summary */
+.clinic-location-card {
+  position: relative;
+  padding: 1.45rem 1.55rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(80% 80% at 100% 0%, rgba(204, 180, 132, 0.14), transparent 60%),
+    linear-gradient(155deg, #222d1f 0%, #141b13 100%);
+  border: 1px solid rgba(204, 180, 132, 0.36);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.clinic-loc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.clinic-loc-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.clinic-loc-pin {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(204, 180, 132, 0.16);
+  border: 1px solid rgba(204, 180, 132, 0.42);
+  color: var(--brass);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.clinic-loc-heading {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ivory);
+  line-height: 1.15;
+}
+
+.clinic-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.46rem 0.88rem;
+  border-radius: 999px;
+  border: 1px solid var(--brass);
+  background: rgba(204, 180, 132, 0.14);
+  color: var(--ivory);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.24s ease, color 0.24s ease, transform 0.24s var(--ease-editorial);
+}
+
+.clinic-directions-btn:hover,
+.clinic-directions-btn:focus-visible {
+  background: var(--brass);
+  color: var(--bg-noir);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.clinic-loc-address {
+  margin: 0;
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-arabic);
+  font-size: 0.84rem;
+  color: var(--ivory-soft);
+  line-height: 1.55;
+}
+
+.clinic-map-frame {
+  position: relative;
+  width: 100%;
+  height: 215px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--sage-line);
+  background:
+    radial-gradient(rgba(204, 180, 132, 0.16) 1px, transparent 1px),
+    var(--bg-void);
+  background-size: 18px 18px;
+}
+
+.clinic-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  filter: contrast(1.03) saturate(0.92);
+  transition: filter 0.3s ease;
+}
+
+.clinic-map-frame:hover iframe {
+  filter: contrast(1) saturate(1);
 }
 
 /* ==========================================================================
@@ -5438,6 +5565,29 @@ html[data-theme="burgundy"] .site-footer {
   .direct-pill {
     padding: 0.4rem 0.75rem;
     font-size: 0.64rem;
+  }
+  .clinic-location-card {
+    padding: 1rem;
+    border-radius: 18px;
+    gap: 0.65rem;
+  }
+  .clinic-loc-pin {
+    width: 32px;
+    height: 32px;
+  }
+  .clinic-loc-heading {
+    font-size: 1.05rem;
+  }
+  .clinic-directions-btn {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.6rem;
+  }
+  .clinic-loc-address {
+    font-size: 0.76rem;
+  }
+  .clinic-map-frame {
+    height: 170px;
+    border-radius: 12px;
   }
 
   /* Compact Footer */
