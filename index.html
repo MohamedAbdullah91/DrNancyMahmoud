@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero/nancy-cutout.png?v=20261220g">
   <link rel="preload" as="image" href="assets/hero/nancy-cutout-burgundy.png?v=20261220g">
-  <link rel="stylesheet" href="styles.css?v=20261220k">
+  <link rel="stylesheet" href="styles.css?v=20261220m">
   <script>
     try {
       const savedPalette = localStorage.getItem('nancy-palette');
@@ -1447,31 +1447,22 @@
     </section>
 
     <!-- ====================================================================
-         CHAPTER 05 — REVOLVING PHOTO WHEEL ("ONE LIFE. MANY FRAMES.")
-         Continuously spinning curved aperture slices; pauses on image hover!
+         CHAPTER 06 — REVOLVING PHOTO WHEEL (LIFE IN CONTINUOUS MOTION)
+         Continuously spinning curved aperture slices; hover/tap reveals occasion!
          ==================================================================== -->
     <section class="wheel-poster-section" id="moments-wheel" aria-labelledby="wheel-heading">
-      <!-- Right-Side Editorial Context & Accessible Pause Control -->
+      <!-- Right-Side Minimal Header + Dynamic Occasion Reveal (Zero Static Copy) -->
       <div class="wheel-right-editorial reveal-up">
         <span class="wheel-editorial-num">06</span>
         <h2 class="wheel-editorial-title" id="wheel-heading">Life in <em>Continuous</em> Motion</h2>
-        <p class="wheel-editorial-desc">
-          Hover over any revolving portrait to freeze the wheel in place and bring the frame into full color — or click any slice to inspect.
-        </p>
-        <button type="button" class="wheel-pause-toggle" id="wheel-pause-btn" aria-label="Pause revolving photo wheel">
-          <span id="wheel-pause-icon" aria-hidden="true">❚❚</span>
-          <span id="wheel-pause-text">Pause Wheel</span>
-        </button>
+        <div class="wheel-moment-reveal" id="wheel-moment-reveal" dir="rtl" lang="ar" aria-live="polite">
+          <span class="wheel-moment-kicker" id="wheel-moment-kicker"></span>
+          <p class="wheel-moment-story" id="wheel-moment-story"></p>
+        </div>
       </div>
 
       <!-- Giant Off-Axis Revolving Annular Photo Wheel SVG -->
       <div class="wheel-svg-stage">
-        <!-- Inner-Left Hollow Semicircle Hub Copy -->
-        <div class="wheel-inner-hub">
-          <p class="wheel-hub-kicker">Her Story. Every Frame</p>
-          <p class="wheel-hub-lead">From Clinic to Stage, Captured with Heart</p>
-        </div>
-
         <svg
           class="revolving-wheel-svg"
           id="revolving-wheel-svg"
@@ -1488,11 +1479,6 @@
           </defs>
           <g id="wheel-slices-root"></g>
         </svg>
-      </div>
-
-      <!-- Bottom-Right Glowing Golden Link -->
-      <div class="wheel-bottom-right">
-        <a href="#concierge" class="wheel-golden-cta">Book Your Session Today</a>
       </div>
     </section>
 
@@ -1970,6 +1956,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261220l" defer></script>
+  <script src="app.js?v=20261220m" defer></script>
 </body>
 </html>

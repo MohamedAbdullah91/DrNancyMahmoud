@@ -1464,10 +1464,9 @@
   const wheelSvg = document.getElementById('revolving-wheel-svg');
   const wheelRoot = document.getElementById('wheel-slices-root');
   const wedgePathEl = document.getElementById('annular-wedge-path');
-  const wheelStatusEl = document.getElementById('wheel-hub-status');
-  const wheelPauseBtn = document.getElementById('wheel-pause-btn');
-  const wheelPauseIcon = document.getElementById('wheel-pause-icon');
-  const wheelPauseText = document.getElementById('wheel-pause-text');
+  const wheelMomentReveal = document.getElementById('wheel-moment-reveal');
+  const wheelMomentKicker = document.getElementById('wheel-moment-kicker');
+  const wheelMomentStory = document.getElementById('wheel-moment-story');
 
   if (wheelSvg && wheelRoot && wedgePathEl) {
     const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1475,52 +1474,62 @@
       {
         thumb: 'assets/wheel/wheel-01.jpg',
         full: 'assets/portraits/noir-leica-1.jpg',
-        caption: 'Behind the Vintage Rangefinder · Cinema Noir',
+        occasion: 'جلسة تصوير زمن الفن الجميل',
+        story: 'لقطة خاصة بالكاميرا الكلاسيكية من جلسة التصوير المستوحاة من روح وأناقة القاهرة في الستينيات.',
       },
       {
         thumb: 'assets/wheel/wheel-02.jpg',
         full: 'assets/portraits/olive-chic.jpg',
-        caption: 'Signature Olive Monograph · Cairo',
+        occasion: 'أمسية ولقاء اجتماعي بالقاهرة',
+        story: 'من إحدى الأمسيات واللقاءات الاجتماعية بالقاهرة بإطلالة كلاسيكية هادئة.',
       },
       {
         thumb: 'assets/wheel/wheel-03.jpg',
         full: 'assets/book/fair-author-booth.jpg',
-        caption: 'Cairo International Book Fair · Author Signing',
+        occasion: 'معرض القاهرة الدولي للكتاب',
+        story: 'من حفل توقيع كتاب يوميات طبيبة أسنان مسحولة وسط القراء في معرض القاهرة الدولي للكتاب.',
       },
       {
         thumb: 'assets/wheel/wheel-04.jpg',
         full: 'assets/portraits/floral-pastel.jpg',
-        caption: 'Watercolour Organza · Daylight Portrait',
+        occasion: 'إطلالة نهارية خاصة',
+        story: 'لقطة نهارية عفوية تعكس حضورها الهادئ بعيداً عن ضغط العمل اليومي في العيادة.',
       },
       {
         thumb: 'assets/wheel/wheel-05.jpg',
         full: 'assets/portraits/podcast-studio.jpg',
-        caption: 'On-Air Studio Conversation',
+        occasion: 'لقاء بودكاست حواري',
+        story: 'من استوديو تسجيل حلقة بودكاست للحديث عن كواليس طب الأسنان وتجربتها في الكتابة.',
       },
       {
         thumb: 'assets/wheel/wheel-06.jpg',
         full: 'assets/portraits/navy-red-carpet.jpg',
-        caption: 'Literary Red-Carpet Evening',
+        occasion: 'احتفالية ثقافية وأدبية',
+        story: 'من حضور إحدى الاحتفاليات الأدبية وحفلات التوقيع الثقافية بالقاهرة.',
       },
       {
         thumb: 'assets/wheel/wheel-07.jpg',
         full: 'assets/portraits/nile-evening-white.jpg',
-        caption: 'Cairo Nile Blue Hour',
+        occasion: 'أمسية على ضفاف النيل',
+        story: 'من جولة مسائية بإطلالة على نيل القاهرة وبرج القاهرة في قلب العاصمة.',
       },
       {
         thumb: 'assets/wheel/wheel-08.jpg',
         full: 'assets/portraits/syndicate-award.jpg',
-        caption: 'Cairo Dental Syndicate Distinction Shield',
+        occasion: 'تكريم نقابة أطباء الأسنان',
+        story: 'تكريم نقابة أطباء أسنان القاهرة بدرع التميز تقديراً لعطائها المهني وإسهاماتها في المجال الطبي.',
       },
       {
         thumb: 'assets/wheel/wheel-09.jpg',
         full: 'assets/portraits/magenta-fountain-gown.jpg',
-        caption: 'Courtyard Magenta Drape · Daylight Study',
+        occasion: 'مناسبة احتفالية بالقاهرة',
+        story: 'من حضور إحدى المناسبات الاحتفالية الخاصة وسط الأجواء المعمارية الكلاسيكية.',
       },
       {
         thumb: 'assets/wheel/wheel-10.jpg',
         full: 'assets/portraits/bardia-film-festival.jpg',
-        caption: 'Film Festival Premiere · Tailored Blush Blazer',
+        occasion: 'مهرجان بردية السينمائي',
+        story: 'من حضور فعاليات مهرجان بردية السينمائي بدار الأوبرا المصرية — دورة الكاتب وحيد حامد.',
       },
     ];
 
@@ -1563,16 +1572,22 @@
 
     let hoverPaused = false;
     let manualPaused = false;
+    let activeTouchSliceIdx = -1;
 
-    const updateStatusBadge = (customLabel) => {
-      if (!wheelStatusEl) return;
-      if (customLabel) {
-        wheelStatusEl.textContent = `⏸ Paused · ${customLabel}`;
-      } else if (manualPaused || hoverPaused) {
-        wheelStatusEl.textContent = '⏸ Wheel Paused';
-      } else {
-        wheelStatusEl.textContent = '✦ Spinning · Hover Photo';
-      }
+    const showWheelMoment = (frame) => {
+      if (!wheelMomentReveal || !wheelMomentKicker || !wheelMomentStory) return;
+      wheelMomentKicker.textContent = frame.occasion;
+      wheelMomentStory.textContent = frame.story;
+      wheelMomentReveal.classList.add('is-active');
+    };
+
+    const hideWheelMoment = () => {
+      if (!wheelMomentReveal) return;
+      wheelMomentReveal.classList.remove('is-active');
+    };
+
+    const clearAllWheelSlices = () => {
+      sliceRecords.forEach((rec) => rec.outerG.classList.remove('is-hovered'));
     };
 
     const sliceRecords = wheelFrames.map((frame, idx) => {
@@ -1580,8 +1595,8 @@
       outerG.setAttribute('class', 'wheel-slice');
       outerG.setAttribute('tabindex', '0');
       outerG.setAttribute('role', 'button');
-      outerG.setAttribute('aria-label', `${frame.caption} — hover to pause, click to enlarge`);
-      outerG.setAttribute('data-cursor', 'PAUSE ✦');
+      outerG.setAttribute('aria-label', `${frame.occasion} — ${frame.story}`);
+      outerG.setAttribute('data-cursor', 'STORY ✦');
 
       const pushG = document.createElementNS(SVG_NS, 'g');
       pushG.setAttribute('class', 'wheel-slice-push');
@@ -1612,72 +1627,96 @@
       outerG.appendChild(pushG);
       wheelRoot.appendChild(outerG);
 
-      // Hovering ANY slice immediately pauses rotation!
-      const onSliceEnter = () => {
+      let lastPointerType = 'mouse';
+
+      outerG.addEventListener('pointerdown', (e) => {
+        lastPointerType = e.pointerType || 'mouse';
+      });
+
+      // Desktop mouse hover immediately freezes the wheel, brings the portrait into color, and reveals its occasion!
+      outerG.addEventListener('pointerenter', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        activeTouchSliceIdx = -1;
+        clearAllWheelSlices();
         hoverPaused = true;
         outerG.classList.add('is-hovered');
-        updateStatusBadge(frame.caption.split('·')[0].trim());
-      };
+        showWheelMoment(frame);
+      });
 
-      const onSliceLeave = () => {
+      outerG.addEventListener('pointerleave', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        if (activeTouchSliceIdx === idx) return;
         hoverPaused = false;
         outerG.classList.remove('is-hovered');
-        updateStatusBadge();
-      };
-
-      let pointerDownOnSlice = false;
-      outerG.addEventListener('pointerdown', () => {
-        pointerDownOnSlice = true;
+        if (activeTouchSliceIdx === -1) {
+          hideWheelMoment();
+        }
       });
 
-      outerG.addEventListener('pointerenter', onSliceEnter);
-      outerG.addEventListener('pointerleave', onSliceLeave);
       outerG.addEventListener('focus', () => {
-        if (!pointerDownOnSlice) onSliceEnter();
+        if (lastPointerType !== 'mouse') return;
+        hoverPaused = true;
+        clearAllWheelSlices();
+        outerG.classList.add('is-hovered');
+        showWheelMoment(frame);
       });
+
       outerG.addEventListener('blur', () => {
-        pointerDownOnSlice = false;
-        onSliceLeave();
+        if (activeTouchSliceIdx !== -1) return;
+        hoverPaused = false;
+        outerG.classList.remove('is-hovered');
+        hideWheelMoment();
       });
 
-      // Click or Enter/Space opens full portrait in native <dialog> lightbox
-      const openSliceLightbox = (fromKeyboard = false) => {
-        if (!fromKeyboard) {
-          outerG.blur();
-          pointerDownOnSlice = false;
+      // Mobile tap (or click) toggles/selects that portrait slice to pause & reveal its occasion story right on the page!
+      outerG.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (lastPointerType !== 'mouse') {
+          if (activeTouchSliceIdx === idx) {
+            activeTouchSliceIdx = -1;
+            hoverPaused = false;
+            outerG.classList.remove('is-hovered');
+            hideWheelMoment();
+          } else {
+            activeTouchSliceIdx = idx;
+            hoverPaused = true;
+            clearAllWheelSlices();
+            outerG.classList.add('is-hovered');
+            showWheelMoment(frame);
+          }
+        } else {
+          // On desktop mouse click, also lock/reveal the occasion cleanly (without popping an intrusive modal)
+          activeTouchSliceIdx = activeTouchSliceIdx === idx ? -1 : idx;
+          hoverPaused = true;
+          clearAllWheelSlices();
+          outerG.classList.add('is-hovered');
+          showWheelMoment(frame);
         }
-        const lb = document.getElementById('photo-lightbox');
-        const lbImg = document.getElementById('lightbox-img');
-        const lbCap = document.getElementById('lightbox-caption');
-        if (lb && lbImg) {
-          lbImg.src = frame.full;
-          lbImg.alt = frame.caption;
-          if (lbCap) lbCap.textContent = frame.caption;
-          lb.showModal();
-        }
-      };
+      });
 
-      outerG.addEventListener('click', () => openSliceLightbox(false));
       outerG.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openSliceLightbox(true);
+          hoverPaused = true;
+          clearAllWheelSlices();
+          outerG.classList.add('is-hovered');
+          showWheelMoment(frame);
         }
       });
 
       return { outerG, counterRotG, baseAngle: idx * sliceStep };
     });
 
-    if (wheelPauseBtn) {
-      wheelPauseBtn.addEventListener('click', () => {
-        manualPaused = !manualPaused;
-        if (wheelPauseIcon) wheelPauseIcon.textContent = manualPaused ? '▶' : '❚❚';
-        if (wheelPauseText) wheelPauseText.textContent = manualPaused ? 'Spin Wheel' : 'Pause Wheel';
-        wheelPauseBtn.setAttribute(
-          'aria-label',
-          manualPaused ? 'Resume revolving photo wheel' : 'Pause revolving photo wheel'
-        );
-        updateStatusBadge();
+    // Tapping outside any slice in #moments-wheel clears locked touch selection and resumes wheel rotation
+    const wheelSectionEl = document.getElementById('moments-wheel');
+    if (wheelSectionEl) {
+      wheelSectionEl.addEventListener('click', () => {
+        if (activeTouchSliceIdx !== -1) {
+          activeTouchSliceIdx = -1;
+          hoverPaused = false;
+          clearAllWheelSlices();
+          hideWheelMoment();
+        }
       });
     }
 
