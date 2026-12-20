@@ -448,7 +448,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5B. DIFFERENT OUTFITS, SAME DOCTOR — 3D REVOLVING WARDROBE ENGINE
+     5B. DIFFERENT OUTFITS, SAME SPIRIT. — 3D REVOLVING WARDROBE ENGINE
      ------------------------------------------------------------------------ */
   const outfitsViewport = document.getElementById('outfits-3d-viewport');
   const outfitsRing = document.getElementById('outfits-3d-ring');
