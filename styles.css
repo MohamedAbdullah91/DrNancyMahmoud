@@ -997,7 +997,7 @@ button {
 }
 
 /* ==========================================================================
-   CHAPTER 01 — ABOUT DR. NANCY & THE BOOK («يوميات طبيبة أسنان مسحولة»)
+   CHAPTER 01 — ABOUT DR. NANCY & THE BOOK (يوميات طبيبة أسنان مسحولة)
    ========================================================================== */
 
 .book-section {
@@ -1824,7 +1824,8 @@ button {
     opacity 0.48s ease;
 }
 
-.outfits-3d-ring.is-dragging .outfit-3d-slot {
+.outfits-3d-ring.is-dragging .outfit-3d-slot,
+.outfits-3d-ring.is-auto-orbiting .outfit-3d-slot {
   transition: none;
 }
 

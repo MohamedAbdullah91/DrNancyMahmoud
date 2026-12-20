@@ -176,7 +176,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. BOOK FAIR AUTO-MOVING SLIDESHOW & MAIN PORTRAIT («يوميات طبيبة أسنان مسحولة»)
+     4. BOOK FAIR AUTO-MOVING SLIDESHOW & MAIN PORTRAIT (يوميات طبيبة أسنان مسحولة)
      ------------------------------------------------------------------------ */
   const fairViewport = document.getElementById('fair-slideshow-viewport');
   const fairTrack = document.getElementById('fair-slideshow-track');
@@ -462,10 +462,15 @@
 
   if (outfitsRing && outfitSlots.length) {
     const totalOutfits = outfitSlots.length;
-    const stepDeg = 360 / totalOutfits; // 22.5deg for 16 outfits
+    const stepDeg = 360 / totalOutfits; // 24deg for 15 outfits
     let activeOutfitIdx = 0;
     let ringDeg = 0;
     let flipTimer = null;
+    let manualPauseUntil = 0;
+    let isHoveringOutfitRing = false;
+    let outfitsInView = true;
+    let orbitVel = 0;
+    const AUTO_ORBIT_DEG_PER_SEC = 13.5; // ~1.78s per outfit — fluid 3D showroom motion!
 
     const getOrbitRadius = () => {
       const w = window.innerWidth;
@@ -517,19 +522,16 @@
       });
     };
 
-    const syncOutfitDeckUI = () => {
+    const syncOutfitMetaOnly = () => {
       const currentSlot = outfitSlots[activeOutfitIdx];
       const isWorn = currentSlot?.classList.contains('is-worn');
 
       outfitSlots.forEach((slot, idx) => {
         slot.classList.toggle('is-front', idx === activeOutfitIdx);
-        // Keep side/orbiting cards displaying their Outfit Flat-Lay so the wheel stays a wardrobe rack!
         if (idx !== activeOutfitIdx) {
           slot.classList.remove('is-worn');
         }
       });
-
-      positionOrbitalSlots();
 
       outfitDots.forEach((dot, idx) => {
         const active = idx === activeOutfitIdx;
@@ -549,8 +551,20 @@
       }
     };
 
-    const spinToOutfit = (targetIdx, autoWearOnArrive = false) => {
+    const syncOutfitDeckUI = () => {
+      syncOutfitMetaOnly();
+      positionOrbitalSlots();
+    };
+
+    const pauseAutoOrbitForInteraction = (holdMs = 4200) => {
+      orbitVel = 0;
+      outfitsRing.classList.remove('is-auto-orbiting');
+      manualPauseUntil = performance.now() + holdMs;
+    };
+
+    const spinToOutfit = (targetIdx, autoWearOnArrive = false, holdMs = 4400) => {
       clearTimeout(flipTimer);
+      pauseAutoOrbitForInteraction(holdMs);
       const normalizedTarget = ((targetIdx % totalOutfits) + totalOutfits) % totalOutfits;
 
       // Shortest angular delta so the 3D carousel always spins continuously in the natural direction
@@ -586,9 +600,12 @@
       btn.addEventListener('click', () => {
         if (suppressClickAfterDrag) return;
         if (idx !== activeOutfitIdx) {
-          spinToOutfit(idx, true);
+          spinToOutfit(idx, true, 4800);
         } else {
-          slot.classList.toggle('is-worn');
+          // Snap cleanly to exact 0deg slot angle if clicked mid-orbit!
+          const willWear = !slot.classList.contains('is-worn');
+          spinToOutfit(idx, false, willWear ? 4800 : 1800);
+          slot.classList.toggle('is-worn', willWear);
           syncOutfitDeckUI();
         }
       });
@@ -598,19 +615,19 @@
     outfitDots.forEach((dot) => {
       dot.addEventListener('click', () => {
         const idx = parseInt(dot.getAttribute('data-outfit-jump') || '0', 10);
-        spinToOutfit(idx, true);
+        spinToOutfit(idx, true, 4800);
       });
     });
 
     if (outfitPrevBtn) {
       outfitPrevBtn.addEventListener('click', () => {
-        spinToOutfit(activeOutfitIdx - 1, false);
+        spinToOutfit(activeOutfitIdx - 1, false, 2400);
       });
     }
 
     if (outfitNextBtn) {
       outfitNextBtn.addEventListener('click', () => {
-        spinToOutfit(activeOutfitIdx + 1, false);
+        spinToOutfit(activeOutfitIdx + 1, false, 2400);
       });
     }
 
@@ -618,7 +635,9 @@
       outfitWearBtn.addEventListener('click', () => {
         const currentSlot = outfitSlots[activeOutfitIdx];
         if (!currentSlot) return;
-        currentSlot.classList.toggle('is-worn');
+        const willWear = !currentSlot.classList.contains('is-worn');
+        spinToOutfit(activeOutfitIdx, false, willWear ? 4800 : 1800);
+        currentSlot.classList.toggle('is-worn', willWear);
         syncOutfitDeckUI();
       });
     }
@@ -633,8 +652,21 @@
       outfitsViewport.addEventListener('pointerdown', (e) => {
         ringDragging = true;
         suppressClickAfterDrag = false;
+        pauseAutoOrbitForInteraction(2600);
         dragStartX = e.clientX;
         dragStartDeg = ringDeg;
+      });
+
+      outfitsRing.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') {
+          isHoveringOutfitRing = true;
+        }
+      });
+
+      outfitsRing.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') {
+          isHoveringOutfitRing = false;
+        }
       });
 
       window.addEventListener('pointermove', (e) => {
@@ -653,9 +685,8 @@
         ringDragging = false;
         outfitsRing.classList.remove('is-dragging');
         if (suppressClickAfterDrag) {
-          // Snap to nearest 60-degree slot!
           const nearestSlot = Math.round(-ringDeg / stepDeg);
-          spinToOutfit(nearestSlot, false);
+          spinToOutfit(nearestSlot, false, 2400);
           setTimeout(() => {
             suppressClickAfterDrag = false;
           }, 60);
@@ -683,8 +714,65 @@
       setTimeout(warmOutfitBackfaces, 500);
     }
 
+    // Continuous 60/120fps 3D Showroom Auto-Rotation (pauses smoothly on card hover, drag, or wear-reveal!)
+    const outfitsSection = document.getElementById('outfits');
+    if (outfitsSection && 'IntersectionObserver' in window) {
+      const outfitsVisIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          outfitsInView = entry.isIntersecting;
+        });
+      }, { rootMargin: '220px 0px' });
+      outfitsVisIO.observe(outfitsSection);
+    }
+
+    let lastOrbitTs = performance.now();
+    const tickOutfitAutoOrbit = (now) => {
+      const dt = Math.min(0.06, Math.max(0.001, (now - lastOrbitTs) / 1000));
+      lastOrbitTs = now;
+
+      const canAutoSpin =
+        outfitsInView &&
+        !ringDragging &&
+        !isHoveringOutfitRing &&
+        now >= manualPauseUntil &&
+        !prefersReducedMotion.matches &&
+        !document.hidden;
+
+      if (canAutoSpin) {
+        const frontSlot = outfitSlots[activeOutfitIdx];
+        // If a card was left flipped to Dr. Nancy, gently flip it back to flat-lay before resuming rotation
+        if (frontSlot && frontSlot.classList.contains('is-worn')) {
+          frontSlot.classList.remove('is-worn');
+          syncOutfitMetaOnly();
+          manualPauseUntil = now + 520;
+        } else {
+          orbitVel += (AUTO_ORBIT_DEG_PER_SEC - orbitVel) * Math.min(1, dt * 5.2);
+        }
+      } else {
+        orbitVel += (0 - orbitVel) * Math.min(1, dt * 18);
+      }
+
+      if (orbitVel > 0.08 && !ringDragging && now >= manualPauseUntil) {
+        outfitsRing.classList.add('is-auto-orbiting');
+        ringDeg -= orbitVel * dt;
+        positionOrbitalSlots();
+
+        const nearestIdx = ((Math.round(-ringDeg / stepDeg) % totalOutfits) + totalOutfits) % totalOutfits;
+        if (nearestIdx !== activeOutfitIdx) {
+          activeOutfitIdx = nearestIdx;
+          syncOutfitMetaOnly();
+        }
+      } else if (!ringDragging && outfitsRing.classList.contains('is-auto-orbiting')) {
+        orbitVel = 0;
+        outfitsRing.classList.remove('is-auto-orbiting');
+      }
+
+      window.requestAnimationFrame(tickOutfitAutoOrbit);
+    };
+
     window.addEventListener('resize', positionOrbitalSlots, { passive: true });
     syncOutfitDeckUI();
+    window.requestAnimationFrame(tickOutfitAutoOrbit);
   }
 
   /* ------------------------------------------------------------------------
