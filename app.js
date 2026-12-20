@@ -500,8 +500,10 @@
       const radius = getOrbitRadius();
       const isCompact = w <= 600;
       const fadeFloor = isCompact ? 0.46 : 0.28;
-      // Guarantee strict 3D Z-buffer separation so rotated side cards never slice the front card plane on mobile/tablet
+      // Guarantee strict 3D Z-buffer separation INCLUDING full 180-deg flip radius (halfCardW)
+      // so the flipping front card NEVER touches or clips against adjacent neighbor cards!
       const zDepth = Math.max(radius * 0.82, isCompact ? 290 : 340);
+      const flipClearZ = isCompact ? 86 : (w <= 960 ? 118 : 146);
       const tiltScale = isCompact ? 0.21 : 0.25;
 
       outfitSlots.forEach((slot, idx) => {
@@ -510,8 +512,13 @@
         let normDeg = ((baseDeg + 180) % 360 + 360) % 360 - 180;
         const rad = (normDeg * Math.PI) / 180;
 
+        // Smooth cosine pedestal: front card sits at z=0 while neighbors sit >= flipClearZ behind its rotation sphere
+        const focusLinear = Math.max(0, 1 - Math.abs(normDeg) / stepDeg);
+        const smoothFocus = 0.5 - 0.5 * Math.cos(focusLinear * Math.PI);
+        const neighborRecess = (1 - smoothFocus) * flipClearZ;
+
         const x = Math.sin(rad) * radius;
-        const z = (Math.cos(rad) - 1) * zDepth;
+        const z = (Math.cos(rad) - 1) * zDepth - neighborRecess;
         // Gentle inward studio tilt facing the viewer (never > 45deg so zero mirroring!)
         const ry = normDeg * tiltScale;
         const depthFactor = (Math.cos(rad) + 1) / 2; // 1 at front, 0 at far back
@@ -579,7 +586,7 @@
       if (autoWearOnArrive) {
         outfitSlots[activeOutfitIdx].classList.remove('is-worn');
         syncOutfitDeckUI();
-        const delay = Math.abs(delta) < 5 ? 40 : 340;
+        const delay = Math.abs(delta) < 5 ? 30 : 390;
         flipTimer = setTimeout(() => {
           outfitSlots[activeOutfitIdx].classList.add('is-worn');
           syncOutfitDeckUI();
@@ -676,6 +683,23 @@
 
       window.addEventListener('pointerup', finishRingDrag);
       window.addEventListener('pointercancel', finishRingDrag);
+    }
+
+    // Pre-decode backface portrait textures during idle time so the first 180° flip never hitches mid-turn
+    const warmOutfitBackfaces = () => {
+      outfitSlots.forEach((slot) => {
+        slot.querySelectorAll('img').forEach((img) => {
+          img.loading = 'eager';
+          if (typeof img.decode === 'function') {
+            img.decode().catch(() => {});
+          }
+        });
+      });
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(warmOutfitBackfaces, { timeout: 1500 });
+    } else {
+      setTimeout(warmOutfitBackfaces, 500);
     }
 
     window.addEventListener('resize', positionOrbitalSlots, { passive: true });
