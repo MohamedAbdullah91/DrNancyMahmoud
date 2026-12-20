@@ -2012,6 +2012,37 @@ button {
   color: var(--ivory-soft);
 }
 
+.outfit-rail-dots {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin-top: 0.72rem;
+}
+
+.outfit-rail-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(240, 236, 225, 0.24);
+  cursor: pointer;
+  transition: width 0.28s var(--ease-editorial), background-color 0.25s ease, transform 0.2s ease;
+}
+
+.outfit-rail-dot:hover,
+.outfit-rail-dot:focus-visible {
+  background: rgba(204, 180, 132, 0.72);
+  transform: scale(1.25);
+  outline: none;
+}
+
+.outfit-rail-dot.is-active {
+  width: 22px;
+  background: var(--brass);
+}
+
 .outfit-deck-buttons {
   display: flex;
   align-items: center;
@@ -2114,6 +2145,18 @@ button {
   .outfit-active-info p {
     font-size: 0.78rem;
     line-height: 1.45;
+  }
+  .outfit-rail-dots {
+    justify-content: center;
+    gap: 0.3rem;
+    margin-top: 0.55rem;
+  }
+  .outfit-rail-dot {
+    width: 6px;
+    height: 6px;
+  }
+  .outfit-rail-dot.is-active {
+    width: 17px;
   }
   .outfit-deck-buttons {
     justify-content: center;

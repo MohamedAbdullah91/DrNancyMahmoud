@@ -481,22 +481,29 @@
 
   if (outfitsRing && outfitSlots.length) {
     const totalOutfits = outfitSlots.length;
-    const stepDeg = 360 / totalOutfits; // 60deg
+    const stepDeg = 360 / totalOutfits; // 22.5deg for 16 outfits
     let activeOutfitIdx = 0;
     let ringDeg = 0;
     let flipTimer = null;
 
     const getOrbitRadius = () => {
       const w = window.innerWidth;
-      if (w <= 480) return Math.max(82, Math.round(w * 0.23));
-      if (w <= 600) return Math.round(w * 0.28);
-      if (w <= 960) return Math.round(w * 0.36);
-      if (w <= 1220) return Math.round(w * 0.35);
-      return 415;
+      if (w <= 480) return Math.max(102, Math.round(w * 0.28));
+      if (w <= 600) return Math.round(w * 0.33);
+      if (w <= 960) return Math.round(w * 0.39);
+      if (w <= 1220) return Math.round(w * 0.40);
+      return 520;
     };
 
     const positionOrbitalSlots = () => {
+      const w = window.innerWidth;
       const radius = getOrbitRadius();
+      const isCompact = w <= 600;
+      const fadeFloor = isCompact ? 0.46 : 0.28;
+      // Guarantee strict 3D Z-buffer separation so rotated side cards never slice the front card plane on mobile/tablet
+      const zDepth = Math.max(radius * 0.82, isCompact ? 290 : 340);
+      const tiltScale = isCompact ? 0.21 : 0.25;
+
       outfitSlots.forEach((slot, idx) => {
         const baseDeg = idx * stepDeg + ringDeg;
         // Normalize angle into [-180, 180]
@@ -504,19 +511,21 @@
         const rad = (normDeg * Math.PI) / 180;
 
         const x = Math.sin(rad) * radius;
-        const z = (Math.cos(rad) - 1) * (radius * 0.68);
-        // Gentle inward studio tilt facing the viewer (never > 42deg so zero mirroring!)
-        const ry = normDeg * 0.26;
+        const z = (Math.cos(rad) - 1) * zDepth;
+        // Gentle inward studio tilt facing the viewer (never > 45deg so zero mirroring!)
+        const ry = normDeg * tiltScale;
         const depthFactor = (Math.cos(rad) + 1) / 2; // 1 at front, 0 at far back
-        const opacity = 0.28 + depthFactor * 0.72;
+        const opacity = depthFactor <= fadeFloor
+          ? 0
+          : Math.min(1, Math.pow((depthFactor - fadeFloor) / (1 - fadeFloor), 1.08));
 
         slot.style.setProperty('--orb-x', `${x.toFixed(1)}px`);
         slot.style.setProperty('--orb-z', `${z.toFixed(1)}px`);
         slot.style.setProperty('--orb-ry', `${ry.toFixed(1)}deg`);
         slot.style.setProperty('--orb-opacity', opacity.toFixed(3));
-        slot.style.zIndex = String(Math.round(10 + depthFactor * 40));
-        // Far-back card directly behind front card shouldn't steal clicks
-        slot.style.pointerEvents = depthFactor < 0.08 ? 'none' : 'auto';
+        slot.style.zIndex = String(Math.round(10 + depthFactor * 60));
+        // Rear-hemisphere cards fade cleanly behind the couture rack and never steal clicks
+        slot.style.pointerEvents = opacity < 0.14 ? 'none' : 'auto';
       });
     };
 
@@ -646,7 +655,7 @@
         if (Math.abs(dx) > 8) {
           suppressClickAfterDrag = true;
           outfitsRing.classList.add('is-dragging');
-          ringDeg = dragStartDeg + dx * 0.28;
+          ringDeg = dragStartDeg + dx * 0.22;
           positionOrbitalSlots();
         }
       }, { passive: true });
