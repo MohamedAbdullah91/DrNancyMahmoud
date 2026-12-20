@@ -163,25 +163,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     2B. CLINICAL POSTER 3-PLANE PARALLAX ("nancy" WORDMARK + HELIX + DOCTOR)
-     ------------------------------------------------------------------------ */
-  const clinicPoster = document.getElementById('clinic-identity');
-  if (clinicPoster && !prefersReducedMotion.matches) {
-    clinicPoster.addEventListener('pointermove', (e) => {
-      const rect = clinicPoster.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      clinicPoster.style.setProperty('--cmx', nx.toFixed(3));
-      clinicPoster.style.setProperty('--cmy', ny.toFixed(3));
-    }, { passive: true });
-
-    clinicPoster.addEventListener('pointerleave', () => {
-      clinicPoster.style.setProperty('--cmx', '0');
-      clinicPoster.style.setProperty('--cmy', '0');
-    });
-  }
-
-  /* ------------------------------------------------------------------------
      3. PAUSEABLE EDITORIAL TICKER (WCAG 2.2.2 Pause, Stop, Hide)
      ------------------------------------------------------------------------ */
   const ticker = document.getElementById('editorial-ticker');
